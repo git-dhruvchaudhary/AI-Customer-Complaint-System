@@ -1,0 +1,16 @@
+Evaluate regulatory severity according to FDA 21 CFR 211.198 guidelines:
+- Critical: Out of spec dissolution, contamination, life-threatening adverse event, mislabeling of high-risk drug.
+- Major: Package seal failure, physical tablet defect without health risk, missing packaging leaflet.
+- Minor: Cosmetic label scratch, minor outer box dent.
+
+Complaint Details:
+Product: {product_name}
+Category: {complaint_type}
+Description: {description}
+
+Return JSON:
+{
+  "severity": "Minor" | "Major" | "Critical",
+  "priority": "Low" | "Medium" | "High" | "Urgent",
+  "reasoning": "string"
+}

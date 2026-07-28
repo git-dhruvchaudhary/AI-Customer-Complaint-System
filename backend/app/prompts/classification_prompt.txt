@@ -1,0 +1,16 @@
+Classify the following pharmaceutical complaint description into one of these categories:
+- Dissolution Failure
+- Packaging Defect
+- Labeling Error
+- Contamination / Foreign Matter
+- Adverse Event / Patient Reaction
+- Potency / Efficacy Issue
+
+Description:
+{description}
+
+Return JSON:
+{
+  "complaint_type": "string",
+  "reasoning": "string"
+}
