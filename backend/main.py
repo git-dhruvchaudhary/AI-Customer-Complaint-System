@@ -1,10 +1,3 @@
-"""
-Application entrypoint for AI Customer Complaint Management System V2.0.
-
-Run locally with:
-    uvicorn main:app --reload --port 8000
-"""
-
 import logging
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware

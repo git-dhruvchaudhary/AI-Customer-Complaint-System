@@ -1,18 +1,3 @@
-"""
-Database session management.
-
-Why this file exists:
-Enterprise apps must never scatter raw `create_engine()` calls across the
-codebase. Centralizing the engine + session factory here means:
-  - Connection pooling is configured once, correctly.
-  - Every request gets an isolated Session (no cross-request state leaks).
-  - Swapping databases (e.g. Postgres -> a read replica) is a one-file change.
-
-Pattern used: FastAPI dependency injection via `get_db()`. Each request gets
-its own SQLAlchemy Session, which is guaranteed to close even if the request
-raises an exception (the `finally` block).
-"""
-
 import re
 import logging
 import pymysql

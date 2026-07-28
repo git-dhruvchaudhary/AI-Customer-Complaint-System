@@ -1,25 +1,3 @@
-"""
-ai_extractions table -- this is what makes the system "Explainable AI"
-rather than a black box.
-
-Business problem: regulators and QA managers need to know WHY the AI
-suggested a severity or classification, not just what it suggested.
-They also need to know if a human overrode the AI. So every time the
-LangGraph pipeline runs on a complaint, we INSERT a new row here rather
-than updating one -- the full history of AI runs for a complaint is
-preserved forever, even after a human edits the final complaint record.
-
-`extracted_fields`, `validation_result`, and `confidence_scores` use the
-JSON column type rather than separate columns because:
-  - The extraction schema may evolve (new fields added) without a
-    migration every time.
-  - MySQL's JSON type is still queryable (via `->` / `->>` / JSON_EXTRACT),
-    even though it lacks Postgres JSONB's binary indexing. Acceptable
-    trade-off at this scale -- see the schema-design discussion.
-  - Each field's own confidence score needs to live next to it, and a
-    flat column-per-field design would make that awkward.
-"""
-
 import uuid
 from datetime import datetime
 from sqlalchemy import String, Text, DateTime, ForeignKey, JSON

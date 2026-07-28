@@ -1,24 +1,3 @@
-"""
-audit_logs table -- regulatory traceability backbone.
-
-Business problem: pharma QMS audits (FDA 21 CFR Part 11 style) require
-answering "who changed this field, from what, to what, and when" for any
-record, at any time. A single generic audit table -- rather than a
-per-entity `complaint_audit`, `user_audit`, etc. -- means:
-  - New entities (future tables) get auditing for free, no new table.
-  - Auditors/compliance dashboards can query ALL system activity from
-    one place, not join across N audit tables.
-
-`entity_type` + `entity_id` form a polymorphic reference (e.g.
-entity_type="complaint", entity_id=<complaint UUID>) instead of a real FK,
-since a FK can't point at "whichever table entity_type names". The
-trade-off (no DB-level referential integrity on this column) is standard
-and accepted practice for audit-log tables.
-
-`performed_by` is nullable because some actions are system/AI-initiated
-(e.g. "AI recommended severity: Critical") rather than a human action.
-"""
-
 import uuid
 from datetime import datetime
 from sqlalchemy import String, DateTime, ForeignKey, JSON

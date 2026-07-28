@@ -1,14 +1,3 @@
-"""
-documents table.
-
-Business problem: a complaint may arrive as a scanned letter, an email
-printout, or a PDF form -- often more than one file per complaint. We
-store file metadata + path (not the file bytes) in Postgres, and the
-actual file on disk/object storage. `ocr_extracted_text` caches the raw
-text the Document Reader Agent pulled out, so re-running downstream AI
-nodes doesn't require re-reading the file from disk every time.
-"""
-
 import uuid
 from datetime import datetime
 from sqlalchemy import String, Text, Integer, DateTime, ForeignKey

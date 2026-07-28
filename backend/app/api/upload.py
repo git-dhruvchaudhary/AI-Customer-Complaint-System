@@ -1,7 +1,3 @@
-"""
-Document Upload Endpoint.
-"""
-
 import os
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
 from sqlalchemy.orm import Session

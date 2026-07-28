@@ -1,16 +1,3 @@
-"""
-Shared column type helpers.
-
-Why this file exists:
-MySQL has no native UUID column type (unlike Postgres). The standard
-pattern is to store UUIDs as CHAR(36) strings. Rather than repeating
-`String(36)` + `default=lambda: str(uuid.uuid4())` in every single model,
-this file defines it once so:
-  - All six tables use IDs the exact same way.
-  - If we ever move to BINARY(16) for storage efficiency later, it's a
-    one-file change instead of six.
-"""
-
 import uuid
 from sqlalchemy import String, TypeDecorator, CHAR
 

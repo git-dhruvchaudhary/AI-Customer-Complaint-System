@@ -1,7 +1,3 @@
-"""
-Dashboard Analytics API Endpoint.
-"""
-
 from collections import Counter
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session

@@ -1,14 +1,3 @@
-"""
-users table.
-
-Business problem: QA teams have role-based responsibilities -- an Analyst
-intakes and reviews complaints, a QA Manager approves/escalates, an Admin
-manages users, a Viewer (e.g. auditor) only reads. Baking `role` into the
-user record (rather than a separate permissions table) keeps auth simple
-for v2.0 while still being enforceable at the API layer via dependency
-checks like `require_role(UserRole.QA_MANAGER)`.
-"""
-
 import uuid
 from datetime import datetime
 from sqlalchemy import String, Boolean, DateTime, Enum as SAEnum

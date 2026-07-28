@@ -1,26 +1,3 @@
-"""
-complaints table -- the central entity of the whole system.
-
-Business problem: this is the record of truth for a single customer
-complaint as it moves through intake -> AI analysis -> human review ->
-closure. Design decisions worth calling out:
-
-1. `complaint_number` (e.g. "CMP-2026-000123") is separate from the UUID
-   `id`. QA staff and auditors refer to complaints by a human-readable
-   number, never a UUID. Generated server-side, sequential per year.
-
-2. AI-recommended fields (severity, priority, complaint_type) are stored
-   as the CURRENT value on the complaint row -- but every AI run that
-   produced a recommendation is preserved separately in `ai_extractions`.
-   This means: the complaint always reflects the latest human-approved
-   state, while the full AI reasoning history is never lost. That
-   separation is what makes "AI recommended X, human overrode to Y"
-   auditable rather than just overwritten and forgotten.
-
-3. `status` drives the whole workflow state machine (see enums.py) and
-   is what the Dashboard queries/filters on.
-"""
-
 import uuid
 from datetime import datetime
 from sqlalchemy import String, Text, DateTime, Float, ForeignKey

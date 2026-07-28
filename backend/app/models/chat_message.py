@@ -1,14 +1,3 @@
-"""
-chat_messages table.
-
-Business problem: the QA Chat Agent lets a reviewer ask questions about a
-specific complaint ("has this batch had complaints before?", "summarize
-the customer's description"). Each message is scoped to a complaint_id
-so the conversation has full context of that complaint's data, and the
-thread persists -- a QA manager can reopen a complaint days later and see
-the prior AI conversation, not just the final answer.
-"""
-
 import uuid
 from datetime import datetime
 from sqlalchemy import Text, DateTime, ForeignKey, Enum as SAEnum
