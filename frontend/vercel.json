@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/(intake|dashboard|login|review|complaints|settings)",
+      "destination": "/index.html"
+    }
+  ]
+}
