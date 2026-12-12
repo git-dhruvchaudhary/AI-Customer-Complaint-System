@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/api/:path*",
+      "destination": "https://ai-complaint-backend.vercel.app/api/:path*"
+    },
+    {
       "source": "/(intake|dashboard|login|review|complaints|settings)",
       "destination": "/index.html"
     }
