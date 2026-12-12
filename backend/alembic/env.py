@@ -1,13 +1,3 @@
-"""
-Alembic environment. Wires Alembic's migration engine to:
-  - our app's DATABASE_URL (via settings, not a hardcoded string), and
-  - our Base.metadata (via app.models, which imports every model).
-
-This is what lets `alembic revision --autogenerate` diff the live DB
-against our SQLAlchemy models and generate migration files automatically,
-instead of us hand-writing raw SQL DDL for every schema change.
-"""
-
 from logging.config import fileConfig
 
 from sqlalchemy import engine_from_config, pool

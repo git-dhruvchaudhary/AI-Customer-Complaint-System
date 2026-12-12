@@ -43,6 +43,8 @@ def on_startup() -> None:
         logger.info("Ensuring MySQL database tables are initialized...")
         Base.metadata.create_all(bind=engine)
 
+        if engine.dialect.name != "mysql":
+            return
         # Auto-migrate schema changes for existing tables
         from sqlalchemy import text
         with engine.connect() as conn:
@@ -60,3 +62,20 @@ def on_startup() -> None:
 @app.get("/health", tags=["system"])
 def health_check() -> dict:
     return {"status": "ok", "service": "ccms-backend", "version": "2.0.0"}
+
+# Serve the bundled UI after all API routes.
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
+from pathlib import Path
+ui = Path(__file__).resolve().parents[1] / "frontend" / "dist"
+if ui.is_dir():
+    class LocalUI(StaticFiles):
+        async def get_response(self, path, scope):
+            from starlette.exceptions import HTTPException
+            try:
+                return await super().get_response(path, scope)
+            except HTTPException as exc:
+                if exc.status_code == 404 and not path.startswith("api/") and "text/html" in dict(scope["headers"]).get(b"accept", b"").decode():
+                    return FileResponse(ui / "index.html")
+                raise
+    app.mount("/", LocalUI(directory=ui, html=True))

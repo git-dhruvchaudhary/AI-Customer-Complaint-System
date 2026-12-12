@@ -28,3 +28,11 @@ backend/app/uploads/*
 
 # --- Logs ---
 *.log
+
+# --- Local Database ---
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3

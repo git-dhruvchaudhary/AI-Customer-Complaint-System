@@ -12,6 +12,7 @@ import { ProtectedRoute } from './ProtectedRoute';
 export const AppRoutes = () => {
   return (
     <Routes>
+      
       <Route path="/login" element={<Login />} />
       
       <Route

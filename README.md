@@ -1,3 +1,5 @@
+**Windows local demo** — Install Python 3.12 with the py launcher, then double-click Start.cmd. Open http://127.0.0.1:8000 after startup. SQLite is the default. The MySQL and Node instructions below are for development only. Use fictional data.
+
 # AI-Powered Customer Complaint Management System (CCMS) — v2.0
 
 An AI-assisted Customer Complaint Management module for pharmaceutical

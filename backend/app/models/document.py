@@ -8,9 +8,7 @@ from sqlalchemy.sql import func
 from app.database.session import Base
 from app.models.types import GUID, new_uuid
 
-# Plain TEXT on other backends (SQLite, Postgres, ...), LONGTEXT specifically
-# on MySQL where the default TEXT column caps out around 65KB -- too small
-# for a full extracted PDF/DOCX report.
+
 LongText = Text().with_variant(LONGTEXT(), "mysql")
 
 
@@ -18,9 +16,7 @@ class Document(Base):
     __tablename__ = "documents"
 
     id: Mapped[uuid.UUID] = mapped_column(GUID, primary_key=True, default=new_uuid)
-    # Nullable: a file is uploaded during intake, BEFORE the complaint record
-    # exists (the AI extraction step is what creates the form data that later
-    # becomes the complaint). It gets linked once the complaint is saved.
+    
     complaint_id: Mapped[uuid.UUID | None] = mapped_column(
         GUID, ForeignKey("complaints.id"), nullable=True
     )

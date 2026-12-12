@@ -1,7 +1,3 @@
-"""
-LangGraph StateGraph Builder & Runner with robust fallback.
-"""
-
 import logging
 from app.graph.state import ComplaintState
 from app.graph.nodes import (
@@ -34,8 +30,8 @@ def build_complaint_graph():
         workflow.add_node("field_extractor", field_extractor_node)
         workflow.add_node("validator", field_validator_node)
         workflow.add_node("classifier", complaint_classification_node)
-        workflow.add_node("severity", severity_recommendation_node)
-        workflow.add_node("priority", priority_recommendation_node)
+        workflow.add_node("severity_node", severity_recommendation_node)
+        workflow.add_node("priority_node", priority_recommendation_node)
         workflow.add_node("explanation", explanation_generation_node)
 
         workflow.set_entry_point("reader")
@@ -43,9 +39,9 @@ def build_complaint_graph():
         workflow.add_edge("text_extractor", "field_extractor")
         workflow.add_edge("field_extractor", "validator")
         workflow.add_edge("validator", "classifier")
-        workflow.add_edge("classifier", "severity")
-        workflow.add_edge("severity", "priority")
-        workflow.add_edge("priority", "explanation")
+        workflow.add_edge("classifier", "severity_node")
+        workflow.add_edge("severity_node", "priority_node")
+        workflow.add_edge("priority_node", "explanation")
         workflow.add_edge("explanation", END)
 
         return workflow.compile()

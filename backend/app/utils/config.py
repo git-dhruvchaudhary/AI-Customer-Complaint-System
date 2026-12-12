@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     # NOTE: no real credentials belong here. Local dev values only; every
     # real deployment must override these via a git-ignored .env file
     # (see backend/.env.example) or real environment variables.
-    DATABASE_URL: str = "mysql+pymysql://root:6809@localhost:3307/ai_customer_complaint_system"
+    DATABASE_URL: str = "sqlite:///./ccms.db"
 
     # --- Auth ---
     # Placeholder only. A real secret must be generated per-environment,

@@ -1,10 +1,5 @@
 import api from './api';
 
-/**
- * Field names here are sent as-is: the backend's ComplaintCreate/Update
- * schemas use the exact same keys as the Redux `formValues` object
- * (see IntakeForm.jsx), so no mapping layer is needed.
- */
 
 export const fetchComplaints = async () => {
   const response = await api.get('/complaints');
